@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/hero.svg" alt="omkarpatil.in: Omkar Patil's portfolio. Founder of EZZ BILL, ex-PM at Bajaj Finserv Health, five ventures since 2020." width="100%"/>
+<img src="public/2026/share.jpg" alt="I build products. Then I sell them. Omkar Patil, with five ventures: Innings, Racked, Bijlee, Jersey Drip and EZZ BILL." width="100%"/>
 
 <br/>
 
@@ -30,47 +30,37 @@
 
 | Section | What you'll find |
 |---|---|
-| **Hero** | The Naval quote and the short version: PM at Bajaj Finserv Health, five ventures since 2020, now EZZ BILL |
-| **Everything I've built** | EZZ BILL, Bijlee and Jersey Drip, each with a case study, then Specxy and Virtual IPL Auctions |
-| **Itemised** | The track record, laid out as a receipt |
+| **Hero** | "I build products. Then I sell them.", the short version and all five ventures at equal size |
+| **Ventures** | Innings, Racked, Bijlee, Jersey Drip and EZZ BILL, each with a case study and what it taught me |
+| **Before these** | Specxy and Virtual IPL Auctions |
+| **None of these started alone** | How each venture led to the next |
+| **Six years, itemised** | The track record, printed as a receipt |
 | **Where I learned the job** | Bajaj Finserv Health, Viral Fission and EWar Games, with outcomes |
-| **Product thinking, on paper** | Case studies: Rapido × Metro, CARS24 Partners, YouTube Premium Mini, the foam-ball dispenser and Acropolis |
-| **Then I build them** | Assignments, concepts and client work turned into working software: GoldLoop, EatSure Always-On BOGO, Protein Fuel, Health Saathi and OJ Shredz |
-| **The person you'd be backing** | Life outside work, and education |
-| **Let's talk about EZZ BILL** | Contact, and a request link for the investor deck |
+| **Wins, and near wins** | Competitions, programmes and firsts |
+| **Product thinking, on paper** | Rapido × Metro, CARS24 Partners, YouTube Premium Mini, Foam Balls Dispenser and Acropolis |
+| **Then I build them** | GoldLoop, EatSure Always-On BOGO and Protein Fuel |
+| **Built for other people** | Client sites: Punekar Half Marathon, Laptop Bazar and OJ Shredz |
+| **My Practical MBA, Off the clock, Contact** | The build-in-public series, life outside work and how to reach me |
 
-Case studies open as overlays with shareable links: [`/#ezzbill`](https://www.omkarpatil.in/#ezzbill), [`/#bijlee`](https://www.omkarpatil.in/#bijlee), [`/#jersey-drip`](https://www.omkarpatil.in/#jersey-drip), [`/#specxy`](https://www.omkarpatil.in/#specxy), [`/#goldloop`](https://www.omkarpatil.in/#goldloop), [`/#eatsure-bogo`](https://www.omkarpatil.in/#eatsure-bogo), [`/#protein-fuel`](https://www.omkarpatil.in/#protein-fuel), [`/#oj-fitness`](https://www.omkarpatil.in/#oj-fitness) and [`/#health-saathi`](https://www.omkarpatil.in/#health-saathi).
+Case studies open full-screen, each with its own link: [`/#innings`](https://www.omkarpatil.in/#innings), [`/#racked`](https://www.omkarpatil.in/#racked), [`/#bijlee`](https://www.omkarpatil.in/#bijlee), [`/#jersey-drip`](https://www.omkarpatil.in/#jersey-drip), [`/#ezzbill`](https://www.omkarpatil.in/#ezzbill), [`/#specxy`](https://www.omkarpatil.in/#specxy), [`/#goldloop`](https://www.omkarpatil.in/#goldloop), [`/#eatsure-bogo`](https://www.omkarpatil.in/#eatsure-bogo), [`/#protein-fuel`](https://www.omkarpatil.in/#protein-fuel), [`/#oj-fitness`](https://www.omkarpatil.in/#oj-fitness).
 
 ## 02 · The page
 
-<table>
-<tr>
-<td width="50%"><img src="docs/screenshots/top.webp" alt="Hero with the Naval quote and a photo on stage at MIT Manipal"/><br/><sub><b>Hero.</b> The quote, the one-paragraph story and links to the work and to EZZ BILL.</sub></td>
-<td width="50%"><img src="docs/screenshots/built.webp" alt="Everything I've built, starting with EZZ BILL"/><br/><sub><b>Everything I've built.</b> Each venture opens into a full case study.</sub></td>
-</tr>
-<tr>
-<td width="50%"><img src="docs/screenshots/record.webp" alt="Itemised: six years of work on one receipt"/><br/><sub><b>Itemised.</b> Six years of work on one receipt.</sub></td>
-<td width="50%"><img src="docs/screenshots/cases.webp" alt="Product case studies: Rapido x Metro, CARS24 Partners, YouTube Premium Mini, Foam Balls Dispenser, Acropolis"/><br/><sub><b>Product thinking, on paper.</b> Five case studies.</sub></td>
-</tr>
-<tr>
-<td width="50%"><img src="docs/screenshots/products.webp" alt="Then I build them: GoldLoop, EatSure Always-On BOGO and Protein Fuel"/><br/><sub><b>Then I build them.</b> PM ideas taken all the way to working software.</sub></td>
-<td width="50%"><img src="docs/screenshots/contact.webp" alt="Let's talk about EZZ BILL, with email and links"/><br/><sub><b>Let's talk.</b> Email, socials, résumé and the deck.</sub></td>
-</tr>
-</table>
-
-<div align="center">
-<img src="docs/screenshots/mobile.jpg" alt="omkarpatil.in on a phone" width="28%"/>
-<br/><sub>The same page on a phone.</sub>
-</div>
+| Desktop | Phone |
+|---|---|
+| <img src="docs/screenshots/year-end-2026/desktop-1-hero-ventures.webp" alt="Hero and ventures on desktop" width="100%"/> | <img src="docs/screenshots/year-end-2026/phone-1-hero-ventures.webp" alt="Hero and ventures on a phone" width="100%"/> |
+| <img src="docs/screenshots/year-end-2026/desktop-2-story.webp" alt="Receipt, experience and wins on desktop" width="100%"/> | <img src="docs/screenshots/year-end-2026/phone-2-story.webp" alt="Receipt, experience and wins on a phone" width="100%"/> |
+| <img src="docs/screenshots/year-end-2026/desktop-3-work-contact.webp" alt="Case studies, client work and contact on desktop" width="100%"/> | <img src="docs/screenshots/year-end-2026/phone-3-work-contact.webp" alt="Case studies, client work and contact on a phone" width="100%"/> |
 
 ## 03 · How it's built
 
 | | |
 |---|---|
 | **One hand-built page** | [`public/index.html`](public/index.html) is the whole site. [`next.config.mjs`](next.config.mjs) rewrites `/` to it, so Vercel serves it as a single fast HTML file. |
-| **Motion** | GSAP 3.12 with ScrollTrigger for the scroll-driven sections, and Lenis for smooth scrolling |
-| **Type** | Archivo, Schibsted Grotesk and Martian Mono |
-| **Assets** | Product screenshots, photos and an EZZ BILL walkthrough video in [`public/assets/`](public/assets) |
+| **Motion** | GSAP ScrollTrigger and Lenis, self-hosted in [`public/2026/js/`](public/2026/js) and loaded after the page is ready. Skipped when the visitor prefers reduced motion. |
+| **Type** | Sofia Sans, Sofia Sans Extra Condensed and DM Mono, self-hosted |
+| **Assets** | This edition's images and fonts are in [`public/2026/`](public/2026). Earlier ones stay in [`public/assets/`](public/assets) |
+| **Speed** | About 400 KB on first load. Lighthouse mobile 100 across the board, measured locally on 26 December 2026 |
 | **The 2025 site** | Still in the repo as a Next.js route, [`app/v0-classic/`](app/v0-classic) |
 
 ## 04 · Design history
@@ -89,6 +79,8 @@ Every iteration is kept, so you can see how the design changed:
 | [v3](https://www.omkarpatil.in/versions/v3.html) | A minimal home page, the Naval hero, case studies as overlays |
 | [v4](https://www.omkarpatil.in/versions/v4.html) | Startups, track record, experience, case studies and built products |
 | [v5](https://www.omkarpatil.in/versions/v5.html) | The version that went live on 24 October 2026 |
+| [October 2026](https://www.omkarpatil.in/archive/2026/) | The previous live edition, kept whole |
+| [Year-end 2026](https://www.omkarpatil.in) | This one. Five ventures at equal weight, new design |
 
 To roll back the live site: in Vercel, open **Deployments**, pick the previous production deployment and click **Promote to Production**.
 
@@ -109,6 +101,9 @@ The page itself is plain HTML, so `npx serve public` works too.
 Omi-Website/
 ├── public/
 │   ├── index.html          the live site, in one file
+│   ├── 2026/               images, fonts, scripts and share image for this edition
+│   ├── archive/2026/       the previous edition
+│   ├── work/laptop-bazar/  client site, hosted as a demo
 │   ├── versions/           v1–v5 of the 2026 redesign
 │   └── assets/             screenshots, photos, walkthrough video
 ├── app/v0-classic/         the 2025 site (Next.js + Framer Motion)
