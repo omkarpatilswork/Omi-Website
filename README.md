@@ -40,7 +40,7 @@
 | **Product thinking, on paper** | Rapido × Metro, CARS24 Partners, YouTube Premium Mini, Foam Balls Dispenser and Acropolis |
 | **Then I build them** | GoldLoop, EatSure Always-On BOGO and Protein Fuel |
 | **Built for other people** | Client sites: Punekar Half Marathon, Laptop Bazar and OJ Shredz |
-| **My Practical MBA, Off the clock, Contact** | The build-in-public series, life outside work and how to reach me |
+| **My Practical MBA, Off the clock, Contact** | Four episodes on video, life outside work and how to reach me |
 
 Case studies open full-screen, each with its own link: [`/#innings`](https://www.omkarpatil.in/#innings), [`/#racked`](https://www.omkarpatil.in/#racked), [`/#bijlee`](https://www.omkarpatil.in/#bijlee), [`/#jersey-drip`](https://www.omkarpatil.in/#jersey-drip), [`/#ezzbill`](https://www.omkarpatil.in/#ezzbill), [`/#specxy`](https://www.omkarpatil.in/#specxy), [`/#goldloop`](https://www.omkarpatil.in/#goldloop), [`/#eatsure-bogo`](https://www.omkarpatil.in/#eatsure-bogo), [`/#protein-fuel`](https://www.omkarpatil.in/#protein-fuel), [`/#oj-fitness`](https://www.omkarpatil.in/#oj-fitness).
 
@@ -51,6 +51,7 @@ Case studies open full-screen, each with its own link: [`/#innings`](https://www
 | <img src="docs/screenshots/year-end-2026/desktop-1-hero-ventures.webp" alt="Hero and ventures on desktop" width="100%"/> | <img src="docs/screenshots/year-end-2026/phone-1-hero-ventures.webp" alt="Hero and ventures on a phone" width="100%"/> |
 | <img src="docs/screenshots/year-end-2026/desktop-2-story.webp" alt="Receipt, experience and wins on desktop" width="100%"/> | <img src="docs/screenshots/year-end-2026/phone-2-story.webp" alt="Receipt, experience and wins on a phone" width="100%"/> |
 | <img src="docs/screenshots/year-end-2026/desktop-3-work-contact.webp" alt="Case studies, client work and contact on desktop" width="100%"/> | <img src="docs/screenshots/year-end-2026/phone-3-work-contact.webp" alt="Case studies, client work and contact on a phone" width="100%"/> |
+| <img src="docs/screenshots/year-end-2026/phone-5-reels.webp" alt="Reels inside the Innings, Bijlee and Jersey Drip case studies" width="100%"/> | |
 
 ## 03 · How it's built
 
