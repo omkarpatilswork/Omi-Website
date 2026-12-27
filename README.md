@@ -48,9 +48,9 @@ Case studies open full-screen, each with its own link: [`/#innings`](https://www
 
 | Desktop | Phone |
 |---|---|
-| <img src="docs/screenshots/year-end-2026/desktop-1-hero-ventures.webp" alt="Hero and ventures on desktop" width="100%"/> | <img src="docs/screenshots/year-end-2026/phone-1-hero-ventures.webp" alt="Hero and ventures on a phone" width="100%"/> |
-| <img src="docs/screenshots/year-end-2026/desktop-2-story.webp" alt="Receipt, experience and wins on desktop" width="100%"/> | <img src="docs/screenshots/year-end-2026/phone-2-story.webp" alt="Receipt, experience and wins on a phone" width="100%"/> |
-| <img src="docs/screenshots/year-end-2026/desktop-3-work-contact.webp" alt="Case studies, client work and contact on desktop" width="100%"/> | <img src="docs/screenshots/year-end-2026/phone-3-work-contact.webp" alt="Case studies, client work and contact on a phone" width="100%"/> |
+| <img src="docs/screenshots/year-end-2026/desktop-1-hero-ventures.webp" alt="Hero and ventures on desktop" width="100%"/> | <img src="docs/screenshots/year-end-2026/phone-1-hero-ventures.webp" alt="Hero, compact venture cards and closed sections on a phone" width="100%"/> |
+| <img src="docs/screenshots/year-end-2026/desktop-2-story.webp" alt="Receipt, experience and wins on desktop" width="100%"/> | <img src="docs/screenshots/year-end-2026/phone-2-story.webp" alt="Receipt, wins and prototypes opened on a phone" width="100%"/> |
+| <img src="docs/screenshots/year-end-2026/desktop-3-work-contact.webp" alt="Case studies, client work and contact on desktop" width="100%"/> | <img src="docs/screenshots/year-end-2026/phone-3-work-contact.webp" alt="Closed sections, Practical MBA and contact on a phone" width="100%"/> |
 | <img src="docs/screenshots/year-end-2026/phone-5-reels.webp" alt="Reels inside the Innings, Bijlee and Jersey Drip case studies" width="100%"/> | |
 
 ## 03 · How it's built
@@ -59,9 +59,11 @@ Case studies open full-screen, each with its own link: [`/#innings`](https://www
 |---|---|
 | **One hand-built page** | [`public/index.html`](public/index.html) is the whole site. [`next.config.mjs`](next.config.mjs) rewrites `/` to it, so Vercel serves it as a single fast HTML file. |
 | **Motion** | GSAP ScrollTrigger and Lenis, self-hosted in [`public/2026/js/`](public/2026/js) and loaded after the page is ready. Skipped when the visitor prefers reduced motion. |
+| **On a phone** | Ventures are compact cards that open full pages, and the long sections stay shut until tapped. The page is about a third of its full length. Everything is open on desktop, in print and without JavaScript |
+| **Clips** | Short silent loops in [`public/2026/clips/`](public/2026/clips). They load and play only when on screen, and stay still when the visitor prefers reduced motion |
 | **Type** | Sofia Sans, Sofia Sans Extra Condensed and DM Mono, self-hosted |
 | **Assets** | This edition's images and fonts are in [`public/2026/`](public/2026). Earlier ones stay in [`public/assets/`](public/assets) |
-| **Speed** | About 400 KB on first load. Lighthouse mobile 100 across the board, measured locally on 26 December 2026 |
+| **Speed** | About 460 KB on first load. Lighthouse mobile 100 for performance, accessibility, best practices and SEO, measured locally on 27 December 2026 |
 | **The 2025 site** | Still in the repo as a Next.js route, [`app/v0-classic/`](app/v0-classic) |
 
 ## 04 · Design history

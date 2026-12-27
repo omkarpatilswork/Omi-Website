@@ -126,7 +126,7 @@ dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;color:inherit}
 .screen .tall{height:auto}
 @keyframes pan{0%,12%{transform:none}88%,100%{transform:translateY(calc(-100% + 100cqh))}}
 .mo .screen.on .tall{animation:pan 16s ease-in-out infinite alternate}
-@media (min-height:740px){.mo .stack .v{position:sticky;top:0}}
+@media (min-width:900px) and (min-height:740px){.mo .stack .v{position:sticky;top:0}}
 @media (min-width:600px) and (max-width:899px){.v{--w:240px;grid-template-columns:200px minmax(0,1fr)}}
 @media (min-width:900px){
   .v{--w:270px;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;gap:26px 40px;padding:44px var(--pad) 40px;min-height:600px;height:600px}
@@ -141,9 +141,61 @@ dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;color:inherit}
   .v-i .two{display:block}
   .v-i .two .phone{--w:256px;margin-top:66px}
   .v-i .tv{width:clamp(300px,32.6vw,470px);border:8px solid #000;align-self:center;margin-bottom:40px}
-  .v-i .ph{width:clamp(200px,21vw,300px);height:480px;object-fit:cover;margin-top:76px}
+  .v-i .clip{width:clamp(200px,20vw,280px);height:480px;aspect-ratio:auto;margin-top:76px}
 }
 @media (min-width:900px) and (max-width:1199px){.v{--w:236px}.v-i .two:not(.keep){display:none}}
+
+/* phone: each venture is one compact card, and the whole card opens its page */
+@media (max-width:899px){
+  .stripes,.v .learn,.v-a .links{display:none}
+  .v{--w:124px;position:relative;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:10px;min-height:236px;padding:20px 154px 14px var(--pad)}
+  .v-h{grid-column:1;gap:8px}
+  .v h3{font-size:clamp(46px,14vw,66px)}
+  .v .tag{font-size:17px;line-height:1.2}
+  .stat{align-items:baseline;gap:8px}.stat .num{font-size:30px;line-height:1}.stat p{font-size:15px;line-height:1.2}
+  .v-a{grid-column:1;justify-content:flex-end;gap:2px}
+  .v-a .btn{position:static;min-height:32px;padding:0;background:none;color:var(--h);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+  .v-a .btn::after{content:"";position:absolute;inset:0}
+  .v-a .btn:active{transform:none}
+  .v:active{filter:brightness(.92)}
+  .v-a small{font-size:14px;line-height:1.2;text-wrap:balance}
+  .v-i{position:absolute;top:20px;right:16px;bottom:0;max-height:none;overflow:hidden;border-radius:18px 18px 0 0}
+  .v-i .phone{box-shadow:none}
+  .has-clip .v-i{top:0;right:0;border-radius:0}
+  .has-clip .v-i .phone{display:none}
+  .has-clip .v-i .clip{display:block;width:140px;height:100%;aspect-ratio:auto}
+}
+@media (min-width:600px) and (max-width:899px){.v{--w:180px;grid-template-columns:minmax(0,1fr);padding-right:240px}.has-clip .v-i .clip{width:212px}}
+
+/* phone: long sections stay shut until tapped */
+.fb{display:contents}
+.tg,.sh .sm{display:none}
+@media (max-width:899px){
+  .js .fold{padding:0;border-top:2px solid var(--fg);background-color:var(--bg)}
+  .js .fold.band{background:var(--band);border-color:#3a3a37}.js .fold.soft{background:var(--soft)}.js .fold.yel{background:var(--yellow)}
+  .sh h2{font-size:clamp(54px,16.4vw,96px)}
+  .js .fold .sh{justify-self:stretch;position:relative;gap:5px;margin:0;padding:20px 68px 20px var(--pad)}
+  .js .fold .sh h2{font-size:clamp(36px,10.8vw,48px)}
+  .js .fold .sh p{display:none}.js .fold .sh .sm{display:block;font-size:16px;line-height:1.3}
+  .js .tg{display:block;position:absolute;inset:0;width:100%;border:0;padding:0;background:none}
+  .js .tg:focus-visible{outline-offset:-5px}
+  .tg::before,.tg::after{content:"";position:absolute;right:var(--pad);top:50%;width:24px;height:4px;margin-top:-2px;background:currentColor;transition:transform .3s var(--ease)}
+  .tg::after{transform:rotate(90deg)}
+  .op .tg::after{transform:none}
+  .js .fold .fb{display:none}
+  .js .fold.op .fb{display:block;padding:12px var(--pad) 40px}
+  .js .fold.op .sh{position:sticky;top:0;z-index:6;background:inherit;transition:top .35s var(--ease)}
+  .js.up .fold.op .sh{top:64px}
+  .js .rec.op .fb{display:grid;justify-items:center}
+  .js .paper{filter:drop-shadow(0 4px 7px rgba(20,20,20,.2))}
+  .fold .pr,.fold .cl{display:flex;gap:16px;overflow-x:auto;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 8px;scroll-snap-type:x proximity;scroll-padding-left:var(--pad);scrollbar-width:none}
+  .fold .pr::-webkit-scrollbar,.fold .cl::-webkit-scrollbar{display:none}
+  .fold .pr,.fold .cl,.fold .cs{position:relative}
+  .fold .pr li,.fold .cl li{position:relative;flex:none;width:min(82%,340px);scroll-snap-align:start}
+  .fold .pr h3,.fold .cl h3{font-size:38px}
+}
+@media (max-width:899px) and (prefers-reduced-motion:no-preference){.fold.op .fb{animation:unfold .4s var(--ease)}@keyframes unfold{from{opacity:0;transform:translateY(-10px)}}}
+@media print{.js .fold .fb{display:block!important}}
 
 /* earlier ventures */
 .sec{padding:44px var(--pad)}
@@ -297,12 +349,13 @@ dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;color:inherit}
 @media (hover:hover){.reel:hover .pl{text-decoration:underline;text-underline-offset:4px}}
 .sec .more{margin-top:18px}
 @media (min-width:900px){.ep{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;overflow:visible}.ep li{width:auto}.ep h3{font-size:clamp(46px,4.7vw,70px)}.duo .reel{width:320px}.rd>:last-child{align-items:center}.rls{grid-template-columns:repeat(2,320px);gap:40px}.rls p{font-size:20px}}
-.ph4{display:grid;grid-template-columns:1fr 1fr;gap:12px 8px;margin-bottom:22px}
-.ph4 img{width:100%;height:220px;object-fit:cover}
+.ph4{gap:10px;margin-bottom:18px}
+.ph4 figure{width:200px}
+.ph4 img{width:100%;height:260px;object-fit:cover}
 .ph4 figcaption{font-size:15px;font-weight:500;line-height:1.3;margin-top:6px}
 .ab{display:grid;gap:18px;font-size:19px}
 .ab p+p{font-size:17px}
-@media (min-width:900px){.ph4{grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:40px}.ph4 img{height:400px}.ab{grid-template-columns:1fr 1fr;gap:56px;font-size:24px}.ab p+p{font-size:20px}}
+@media (min-width:900px){.ph4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:40px;overflow:visible}.ph4 figure{width:auto}.ph4 img{height:400px}.ab{grid-template-columns:1fr 1fr;gap:56px;font-size:24px}.ab p+p{font-size:20px}}
 .con{padding-bottom:20px}
 .con h2{font-size:clamp(66px,21.5vw,120px);line-height:.84;margin-bottom:22px}
 .con .q{font-weight:600;font-size:20px;margin-bottom:22px}
@@ -356,6 +409,9 @@ dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;color:inherit}
 .flow li{width:230px;display:flex;flex-direction:column;gap:6px}
 .flow h4{font-size:30px;margin-top:8px}.flow p{font-size:16px;line-height:1.3}
 .po img{width:210px;height:280px;object-fit:cover}
+.clip{background:#000}
+.gr li{width:220px}.gr .clip,.gr img{width:100%;height:390px;aspect-ratio:auto;object-fit:cover}.gr p{font-weight:600;font-size:16px;margin-top:8px}
+.clip.one{width:min(270px,74vw);aspect-ratio:480/854}
 .note{color:var(--dim)}
 .end{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px var(--pad) 36px;border-top:3px solid var(--fg);margin-top:10px}
 .end button{border:0;background:none;min-height:44px;font-weight:700;font-size:17px;padding:0}
@@ -392,6 +448,7 @@ dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;color:inherit}
   .flow{--w:270px;justify-content:space-between;gap:40px}.flow li{width:270px}.flow h4{font-size:40px}.flow p{font-size:18px}
   .flow.rail{overflow:visible;max-width:1040px}
   .po img{width:270px;height:360px}
+  .gr.rail{gap:20px}.gr li{width:max(220px,calc((100vw - 2*var(--pad) - 96px)/5))}.gr .clip,.gr img{height:clamp(390px,31vw,530px)}.gr p{font-size:18px}.clip.one{width:320px}
 }
 .vid{display:grid;justify-items:center;gap:12px;--w:250px;background:var(--b);color:var(--f);padding:36px var(--pad)}
 .vid p{font-size:16px;text-align:center}
@@ -411,7 +468,7 @@ dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{.mo .rv{opacity:1;transform:none}}
 </style>
-<script>document.documentElement.className=matchMedia('(prefers-reduced-motion: reduce)').matches?'':'mo'</script>
+<script>document.documentElement.className=matchMedia('(prefers-reduced-motion: reduce)').matches?'js':'js mo'</script>
 </head>
 <body>
 <a class="skip" href="#ventures">Skip to the ventures</a>
@@ -476,7 +533,7 @@ dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;color:inherit}
       </div>
       <div class="v-i"><img src="/2026/img/rk-tv.webp" width="1000" height="562" alt="The Racked leaderboard on the gym’s TV" class="tv two keep" loading="lazy" decoding="async"><div class="phone"><div class="screen"><img src="/2026/img/rk-log.webp" width="480" height="1039" alt="Logging a set on Racked: weight and reps" loading="lazy" decoding="async"></div></div></div>
     </article>
-    <article class="v" data-from style="--b:#FF482C;--f:#141414;--h:#141414">
+    <article class="v has-clip" data-from style="--b:#FF482C;--f:#141414;--h:#141414">
       <div class="v-h">
         <h3>Bijlee</h3>
         <p class="tag">Run club, and everything after the run</p>
@@ -488,9 +545,9 @@ dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;color:inherit}
         <div class="links"><a class="lk" href="https://www.bijlee.run" target="_blank" rel="noopener">bijlee.run</a><a class="lk" href="https://www.instagram.com/bijlee.run" target="_blank" rel="noopener">@bijlee.run</a></div>
         <small>With HYROX Simulation and Bijlee Founders inside</small>
       </div>
-      <div class="v-i"><img src="/2026/img/bj-rig.webp" width="700" height="932" alt="Someone climbing the rig at a Bijlee session, in silhouette" class="ph two keep" loading="lazy" decoding="async"><div class="phone"><div class="screen"><img src="/2026/img/bj-home.webp" width="480" height="1039" alt="The Bijlee website" loading="lazy" decoding="async"></div></div></div>
+      <div class="v-i"><div class="screen clip two keep"><video src="/2026/clips/bj-run.mp4" poster="/2026/img/cl-bj-run.webp" width="480" height="854" muted loop playsinline preload="none" role="img" aria-label="Runners from behind on a Bijlee morning run"></video></div><div class="phone"><div class="screen"><img src="/2026/img/bj-home.webp" width="480" height="1039" alt="The Bijlee website" loading="lazy" decoding="async"></div></div></div>
     </article>
-    <article class="v" data-from style="--b:#1F4FC4;--f:#FFFFFF;--h:#FFFFFF">
+    <article class="v has-clip" data-from style="--b:#1F4FC4;--f:#FFFFFF;--h:#FFFFFF">
       <div class="v-h">
         <h3>Jersey Drip</h3>
         <p class="tag">Jerseys, sold and shipped from Pune</p>
@@ -502,7 +559,7 @@ dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;color:inherit}
         <div class="links"><a class="lk" href="https://jerseydrip.shop" target="_blank" rel="noopener">jerseydrip.shop</a><a class="lk" href="https://www.instagram.com/omi.builds/reel/DVLkmJ8CEaq/" target="_blank" rel="noopener">Watch the pitch</a></div>
         <small>Started in college, May 2020</small>
       </div>
-      <div class="v-i"><div class="two"><div class="phone"><div class="screen"><img src="/2026/img/jd-prod.webp" width="427" height="923" alt="A jersey’s page on Jersey Drip" loading="lazy" decoding="async"></div></div></div><div class="phone"><div class="screen"><img src="/2026/img/jd-home.webp" width="427" height="923" alt="The Jersey Drip store" loading="lazy" decoding="async"></div></div></div>
+      <div class="v-i"><div class="screen clip two keep"><video src="/2026/clips/jd-rack.mp4" poster="/2026/img/cl-jd-rack.webp" width="480" height="854" muted loop playsinline preload="none" role="img" aria-label="A hand sliding Bijlee club jerseys along a rack"></video></div><div class="phone"><div class="screen"><img src="/2026/img/jd-home.webp" width="427" height="923" alt="The Jersey Drip store" loading="lazy" decoding="async"></div></div></div>
     </article>
     <article class="v" data-from style="--b:#1D7A52;--f:#FFFFFF;--h:#FFFFFF">
       <div class="v-h">
@@ -520,27 +577,32 @@ dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;color:inherit}
     </article>
     </div>
   </section>
-  <section class="sec band early" aria-labelledby="h-early">
-    <div class="sh"><h2 id="h-early">Before these</h2></div>
+  <section class="sec band early fold" aria-labelledby="h-early">
+    <div class="sh"><h2 id="h-early">Before these</h2><p class="sm">Specxy and Virtual IPL Auctions</p><button class="tg" type="button" id="t-early" aria-expanded="false" aria-controls="b-early" aria-labelledby="h-early"></button></div>
+    <div class="fb" id="b-early">
     <ul class="idx">
       <li><a href="#specxy" data-img="/2026/img/specxy.webp"><span class="yr">2022 – 23</span><span class="nm">Specxy</span><span class="ds">Refurbished eyewear. Pitch Tank winner, Hult Prize regional finalist</span><span class="go">Case study</span></a></li>
       <li><a href="https://www.instagram.com/virtual.ipl.auction/" target="_blank" rel="noopener" data-img="/2026/img/via.webp"><span class="yr">2020 – 21</span><span class="nm">Virtual IPL Auctions</span><span class="ds">Nationwide mock IPL auctions, 1,000+ followers. Innings started here</span><span class="go">Instagram</span></a></li>
     </ul>
     <div class="peek" aria-hidden="true"><img alt="" width="799" height="456"></div>
+    </div>
   </section>
-  <section class="sec soft" aria-labelledby="h-conn">
-    <div class="sh"><h2 id="h-conn">None of these started alone</h2></div>
+  <section class="sec soft fold" aria-labelledby="h-conn">
+    <div class="sh"><h2 id="h-conn">None of these started alone</h2><p class="sm">How one venture led to the next</p><button class="tg" type="button" id="t-conn" aria-expanded="false" aria-controls="b-conn" aria-labelledby="h-conn"></button></div>
+    <div class="fb" id="b-conn">
     <ul class="conn">
       <li class="rv"><p class="r"><i style="--q:var(--fg)"></i><span>Virtual IPL Auctions</span><em class="grow" aria-hidden="true"></em><span class="vh">led to</span><i style="--q:#A8261C"></i><span>Innings</span></p><p>I ran mock IPL auctions for college fans in 2020. In 2026 I covered the real one live, bid by bid, for 8 hours.</p></li>
       <li class="rv"><p class="r"><i style="--q:#FF482C"></i><span>Bijlee</span><em class="grow" aria-hidden="true"></em><span class="vh">led to</span><i style="--q:#17160F"></i><span>Racked</span></p><p>The run club built the gym app, and launched it at Club 360, where it already trains.</p></li>
       <li class="rv"><p class="r"><i style="--q:#1F4FC4"></i><span>Jersey Drip</span><em class="grow" aria-hidden="true"></em><span class="vh">led to</span><i style="--q:#17160F"></i><span>Racked</span></p><p>The jersey store puts up prizes for each week’s top lifters.</p></li>
       <li class="rv"><p class="r"><i style="--q:#17160F"></i><span>Racked</span><em class="grow" aria-hidden="true"></em><span class="vh">led to</span><i style="--q:#1D7A52"></i><span>EZZ BILL</span></p><p>People tapping a gym machine is the real-world test for tapping a restaurant table.</p></li>
     </ul>
+    </div>
   </section>
 
   <!-- RECEIPT -->
-  <section class="sec yel rec" id="receipt" aria-labelledby="h-rec">
-    <div class="sh"><h2 id="h-rec">Six years, itemised</h2><p>Everything since 2020, on one receipt.</p></div>
+  <section class="sec yel rec fold" id="receipt" aria-labelledby="h-rec">
+    <div class="sh"><h2 id="h-rec">Six years, itemised</h2><p class="sm">2020 to 2026, on one receipt</p><p>Everything since 2020, on one receipt.</p><button class="tg" type="button" id="t-rec" aria-expanded="false" aria-controls="b-rec" aria-labelledby="h-rec"></button></div>
+    <div class="fb" id="b-rec">
     <div class="prn">
       <div class="slot" aria-hidden="true"></div>
       <div class="feed"><div class="win"><div class="paper">
@@ -561,11 +623,13 @@ dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;color:inherit}
         </div></div><div class="zig" aria-hidden="true"></div>
         <div class="stamp" aria-hidden="true">Shipped</div></div>
     </div>
+    </div>
   </section>
 
   <!-- EXPERIENCE -->
-  <section class="sec" id="experience" aria-labelledby="h-exp">
-    <div class="sh"><h2 id="h-exp">Where I learned the job</h2></div>
+  <section class="sec fold" id="experience" aria-labelledby="h-exp">
+    <div class="sh"><h2 id="h-exp">Where I learned the job</h2><p class="sm">Intern to Product Manager at Bajaj Finserv Health</p><button class="tg" type="button" id="t-exp" aria-expanded="false" aria-controls="b-exp" aria-labelledby="h-exp"></button></div>
+    <div class="fb" id="b-exp">
     <div class="job-h"><h3>Bajaj Finserv Health</h3><p>Three jobs in three years, and one of the youngest PMs hired there.</p></div>
     <ol class="steps">
       <li style="--mh:310px"><p>Jan to Jun 2023</p><h4>Product Intern</h4><p>Built a WhatsApp bot to file and update claims.</p><p>Core team for HackRx, a national hackathon with 20,000+ registrations.</p></li>
@@ -583,11 +647,13 @@ dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;color:inherit}
       <li><h3>Viral Fission</h3><span>2020 to 2023</span><p>Campus ambassador, then team lead, then network executive. Led 10 to 12 campus ambassadors on campaigns for Myntra, Vice, Unacademy and Spotify, and ran on-ground brand events.</p></li>
       <li><h3>EWar Games</h3><span>2020 to 2021</span><p>Campus ambassador, then marketing and business development intern. Signed streamer and influencer partnerships, ran social channels with 100K+ followers, and organised nationwide gaming tournaments. EWar is now STAN.</p></li>
     </ul>
+    </div>
   </section>
 
   <!-- WINS -->
-  <section class="sec band" id="wins" aria-labelledby="h-wins">
-    <div class="sh"><h2 id="h-wins">Wins, and near wins</h2></div>
+  <section class="sec band fold" id="wins" aria-labelledby="h-wins">
+    <div class="sh"><h2 id="h-wins">Wins, and near wins</h2><p class="sm">NASA Ames, Hult Prize, IIT Guwahati and more</p><button class="tg" type="button" id="t-wins" aria-expanded="false" aria-controls="b-wins" aria-labelledby="h-wins"></button></div>
+    <div class="fb" id="b-wins">
     <ul class="wins">
       <li class="rv y"><b>12,000+</b><p>Viewers in 24 hours for a live IPL 2027 auction</p><span>Innings, 2026</span></li>
       <li class="rv y"><b>7 brands</b><p>Backed Pune’s first mini-HYROX</p><span>Bijlee, 2026</span></li>
@@ -599,11 +665,13 @@ dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;color:inherit}
       <li class="rv"><b>Finalist</b><p>DTU Udyamee, and E-Cell MIT Idea Validation</p><span>Specxy, 2022</span></li>
       <li class="rv y"><b>Champion</b><p>Zonal badminton</p></li>
     </ul>
+    </div>
   </section>
 
   <!-- WORK -->
-  <section class="sec" id="work" aria-labelledby="h-work">
-    <div class="sh"><h2 id="h-work">Product thinking, on paper</h2><p>Product case studies. Each one opens the full document.</p></div>
+  <section class="sec fold" id="work" aria-labelledby="h-work">
+    <div class="sh"><h2 id="h-work">Product thinking, on paper</h2><p class="sm">Rapido, CARS24, YouTube and two more</p><p>Product case studies. Each one opens the full document.</p><button class="tg" type="button" id="t-work" aria-expanded="false" aria-controls="b-work" aria-labelledby="h-work"></button></div>
+    <div class="fb" id="b-work">
     <ul class="cs rail" tabindex="0" aria-label="Product case studies">
       <li><a href="https://drive.google.com/file/d/1en9oXpYz8kYTkZEE5Dg5E7n5DikGBHkZ/view?usp=sharing" target="_blank" rel="noopener"><div class="im" style="--b:#FFC91A"><img src="/2026/img/cs-rapido.webp" width="560" height="560" alt="" loading="lazy" decoding="async"></div><h3>Rapido × Metro</h3><p>One fare from home to metro to office</p></a></li>
       <li><a href="https://drive.google.com/file/d/1mvGI18qmTnpLtFz6F28QLv7BVXaKMz98/view?usp=sharing" target="_blank" rel="noopener"><div class="im fit" style="--b:#FFFFFF;border:2px solid var(--fg)"><img src="/2026/img/cs-cars24.webp" width="512" height="512" alt="" loading="lazy" decoding="async"></div><h3>CARS24 Partners</h3><p>Fixing crashes, failed bids and uploads in the dealer app</p></a></li>
@@ -611,22 +679,27 @@ dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;color:inherit}
       <li><a href="https://drive.google.com/file/d/1WrPXRc9g1EcgKhtN3nKP6VQXGZSPUHPG/view?usp=sharing" target="_blank" rel="noopener"><div class="im" style="--b:#d9e6ea"><img src="/2026/img/cs-foam.webp" width="560" height="560" alt="" loading="lazy" decoding="async"></div><h3>Foam Balls Dispenser</h3><p>Shampoo balls that dissolve in water, no bottle. Ideathon winner</p></a></li>
       <li><a href="https://drive.google.com/file/d/1ublI5u1xQ8rupHWlxKZ45Sd0Kxs-IUra/view?usp=sharing" target="_blank" rel="noopener"><div class="im" style="--b:#0c2338"><img src="/2026/img/cs-acropolis.webp" width="546" height="717" alt="" loading="lazy" decoding="async"></div><h3>Acropolis</h3><p>A modular space habitat. NASA Ames finalist</p></a></li>
     </ul>
+    </div>
   </section>
-  <section class="sec soft" id="prototypes" aria-labelledby="h-pro">
-    <div class="sh"><h2 id="h-pro">Then I build&nbsp;them</h2><p>Assignments and concepts I took all the way to working software.</p></div>
-    <ul class="pr">
+  <section class="sec soft fold" id="prototypes" aria-labelledby="h-pro">
+    <div class="sh"><h2 id="h-pro">Then I build&nbsp;them</h2><p class="sm">GoldLoop, EatSure BOGO, Protein Fuel</p><p>Assignments and concepts I took all the way to working software.</p><button class="tg" type="button" id="t-pro" aria-expanded="false" aria-controls="b-pro" aria-labelledby="h-pro"></button></div>
+    <div class="fb" id="b-pro">
+    <ul class="pr" tabindex="0" aria-label="Prototypes">
       <li data-from><div class="im" style="--b:#F3C233"><div class="phone"><div class="screen"><img src="/2026/img/gl-home.webp" width="480" height="1276" alt="GoldLoop home screen" class="tall" loading="lazy" decoding="async"></div></div></div><h3>GoldLoop</h3><p class="t">Digital gold for first-time savers: round-ups, SIPs from ₹100 and gifting</p><p class="s">Assignment for Augmont</p><div class="links"><a class="lk" href="#goldloop">Case study<span class="vh">: GoldLoop</span></a><a class="lk" href="https://github.com/omkarpatilswork/Gold-Loop" target="_blank" rel="noopener">GitHub</a></div></li>
       <li data-from><div class="im" style="--b:#5B2B91"><div class="phone"><div class="screen"><img src="/2026/img/es-home.webp" width="440" height="952" alt="EatSure BOGO prototype home screen" loading="lazy" decoding="async"></div></div></div><h3>EatSure <span class="nb">Always-On</span> BOGO</h3><p class="t">A Buy 1 Get 1 journey with a different cuisine each day</p><p class="s">Interview assignment, unofficial</p><div class="links"><a class="lk" href="#eatsure-bogo">Case study<span class="vh">: EatSure Always-On BOGO</span></a><a class="lk" href="https://v0-es-bogo.vercel.app" target="_blank" rel="noopener">Live</a><a class="lk" href="https://github.com/omkarpatilswork/Eatsure-Day-wise-BOGO-" target="_blank" rel="noopener">GitHub</a></div></li>
       <li data-from><div class="im" style="--b:#F05A10"><div class="brow"><p>v0-protein-fuel.vercel.app</p><div><img src="/2026/img/pf-home.webp" width="1200" height="750" alt="Protein Fuel website" loading="lazy" decoding="async"></div></div></div><h3>Protein Fuel</h3><p class="t">A food truck with high-protein wraps and shakes for Pune’s IT parks</p><p class="s">Concept, not a real business</p><div class="links"><a class="lk" href="#protein-fuel">Case study<span class="vh">: Protein Fuel</span></a><a class="lk" href="https://v0-protein-fuel.vercel.app" target="_blank" rel="noopener">Live</a><a class="lk" href="https://github.com/omkarpatilswork/v0-protein-fuel" target="_blank" rel="noopener">GitHub</a></div></li>
     </ul>
+    </div>
   </section>
-  <section class="sec yel" id="clients" aria-labelledby="h-cl">
-    <div class="sh"><h2 id="h-cl">Built for other people</h2><p>Client sites, from brief to live.</p></div>
-    <ul class="cl">
+  <section class="sec yel fold" id="clients" aria-labelledby="h-cl">
+    <div class="sh"><h2 id="h-cl">Built for other people</h2><p class="sm">Punekar Half Marathon, Laptop Bazar, OJ Shredz</p><p>Client sites, from brief to live.</p><button class="tg" type="button" id="t-cl" aria-expanded="false" aria-controls="b-cl" aria-labelledby="h-cl"></button></div>
+    <div class="fb" id="b-cl">
+    <ul class="cl" tabindex="0" aria-label="Client sites">
       <li><a class="c" href="https://punekarhalfmarathon.pages.dev" target="_blank" rel="noopener"><div class="brow"><p>punekarhalfmarathon.pages.dev</p><div><img src="/2026/img/pm.webp" width="1000" height="625" alt="Punekar Half Marathon website" loading="lazy" decoding="async"></div></div><h3>Punekar Half Marathon</h3></a><p>Race site for 7 February 2027. It changes by itself: registration open, last week, race day, results.</p></li>
       <li><a class="c" href="/work/laptop-bazar/" target="_blank" rel="noopener"><div class="brow"><p>omkarpatil.in/work/laptop-bazar</p><div><img src="/2026/img/lb.webp" width="1000" height="625" alt="Laptop Bazar website" loading="lazy" decoding="async"></div></div><h3>Laptop Bazar</h3></a><p>IT retailer with 15 stores in Maharashtra. Finds your nearest shop, says if it is open, and sends enquiries to WhatsApp.</p></li>
       <li><a class="c" href="#oj-fitness"><div class="brow"><p>OJ Shredz</p><div><img src="/2026/img/oj.webp" width="1000" height="625" alt="OJ Shredz website" loading="lazy" decoding="async"></div></div><h3>OJ Shredz</h3></a><p>A one-page funnel for fitness coach Om Jamdade, built by hand before AI site builders. Design and front end.</p></li>
     </ul>
+    </div>
   </section>
 
   <!-- PRACTICAL MBA, ABOUT, CONTACT -->
@@ -637,7 +710,7 @@ dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;color:inherit}
   </section>
   <section class="sec" id="about" aria-labelledby="h-ab">
     <div class="sh"><h2 id="h-ab">Off the clock</h2></div>
-    <div class="ph4"><figure><img src="/2026/img/trek.webp" width="600" height="900" alt="Omkar: Trekking" loading="lazy" decoding="async" style="object-position:50% 30%"><figcaption>Trekking</figcaption></figure><figure><img src="/2026/img/speak.webp" width="800" height="605" alt="Omkar: General Secretary address, MIT Manipal" loading="lazy" decoding="async" style="object-position:30% 40%"><figcaption>General Secretary address, MIT Manipal</figcaption></figure><figure><img src="/2026/img/rack.webp" width="738" height="923" alt="Omkar: The Jersey Drip rack" loading="lazy" decoding="async" style="object-position:80% 50%"><figcaption>The Jersey Drip rack</figcaption></figure><figure><img src="/2026/img/bike.webp" width="800" height="1066" alt="Omkar: Road trips" loading="lazy" decoding="async" style="object-position:50% 40%"><figcaption>Road trips</figcaption></figure></div>
+    <div class="ph4 rail" tabindex="0" role="group" aria-label="Photos of Omkar"><figure><img src="/2026/img/trek.webp" width="600" height="900" alt="Omkar: Trekking" loading="lazy" decoding="async" style="object-position:50% 30%"><figcaption>Trekking</figcaption></figure><figure><img src="/2026/img/speak.webp" width="800" height="605" alt="Omkar: General Secretary address, MIT Manipal" loading="lazy" decoding="async" style="object-position:30% 40%"><figcaption>General Secretary address, MIT Manipal</figcaption></figure><figure><img src="/2026/img/rack.webp" width="738" height="923" alt="Omkar: The Jersey Drip rack" loading="lazy" decoding="async" style="object-position:80% 50%"><figcaption>The Jersey Drip rack</figcaption></figure><figure><img src="/2026/img/bike.webp" width="800" height="1066" alt="Omkar: Road trips" loading="lazy" decoding="async" style="object-position:50% 40%"><figcaption>Road trips</figcaption></figure></div>
     <div class="ab"><p>Badminton first, then running, treks and long rides. I follow FC Barcelona, markets and cricket stats, and I read mystery novels.</p><p><b>Studied:</b> B.Tech in Information Technology, MIT Manipal, 2019 to 2023. Executive Programme in Product Management, ISB, 2024.</p></div>
   </section>
   <section class="sec yel con" id="contact" aria-labelledby="h-con">
@@ -683,7 +756,7 @@ dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;color:inherit}
     <div class="tx"><h2 id="t-bijlee">Bijlee</h2><p class="lead">I started Bijlee after leaving my job, to meet curious people. Every week is something new: runs, padel, badminton, football, screenings.</p><div class="cta"><a class="btn" href="https://www.bijlee.run" target="_blank" rel="noopener">Visit bijlee.run</a><a class="lk" href="https://www.instagram.com/bijlee.run" target="_blank" rel="noopener">Instagram</a><a class="lk" href="https://www.strava.com/clubs/bijlee" target="_blank" rel="noopener">Strava</a></div></div>
     <div class="vis"><img src="/2026/img/bj-rig.webp" width="700" height="932" alt="Someone climbing the rig at a Bijlee session, in silhouette" class="full" loading="lazy" decoding="async" style="object-position:50% 40%;max-height:560px"></div>
   </header>
-  <section class="blk"><ul class="ns" style="--k:4"><li><b class="num">26</b>events since March 2026</li><li><b class="num">475+</b>people in the crew</li><li><b class="num">700+</b>sign-ups</li><li><b class="num">111</b>came back for more</li></ul></section><section class="blk"><h3>Every week needs a poster</h3><ul class="rail po" tabindex="0" aria-label="Event posters, swipe sideways"><li><img src="/2026/img/po-track.webp" width="420" height="560" alt="Poster: Track Run 2.0" loading="lazy" decoding="async"></li><li><img src="/2026/img/po-rave.webp" width="420" height="560" alt="Poster: Run, coffee rave and pickleball" loading="lazy" decoding="async"></li><li><img src="/2026/img/po-cricket.webp" width="420" height="526" alt="Poster: Box cricket" loading="lazy" decoding="async"></li><li><img src="/2026/img/po-baddie.webp" width="420" height="554" alt="Poster: Run and badminton" loading="lazy" decoding="async"></li><li><img src="/2026/img/po-relay.webp" width="420" height="560" alt="Poster: Relay run" loading="lazy" decoding="async"></li><li><img src="/2026/img/po-smash.webp" width="420" height="560" alt="Poster: Run and smash" loading="lazy" decoding="async"></li><li><img src="/2026/img/po-shakeout.webp" width="420" height="560" alt="Poster: Shakeout run" loading="lazy" decoding="async"></li></ul></section><section class="blk"><div class="duo rd"><div><h3>Come run with us</h3><p>An open invite to our runs in Kharadi.</p></div><div><a class="reel" href="https://www.instagram.com/omi.builds/reel/DXq_aFLCAK-/" target="_blank" rel="noopener"><img src="/2026/img/rl-bijlee.webp" width="540" height="960" alt="" loading="lazy" decoding="async"><span class="pl"><svg viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg><span class="vh">Watch on Instagram: an invite to run with Bijlee, </span>0:12</span></a></div></div></section><section class="blk"><div class="duo "><div><h3>HYROX Simulation</h3><p>Pune’s first mini-HYROX, on 13 September 2026 at Club 360, Kharadi. Four runs and eight judged stations on one clock, a live scoreboard, 3D-printed finisher tags and a DJ at the finish.</p><p><b>50 sign-ups and 7 brand partners:</b> Fast&amp;Up, Decathlon, PlayO, FAB, Akshayakalpa, Long Story and The Clean Crate.</p><div class="links"><a class="lk" href="https://bijlee-hyrox-sim.netlify.app" target="_blank" rel="noopener">Event site</a><a class="lk" href="https://www.instagram.com/p/DcsoHhYOrw-/" target="_blank" rel="noopener">Race day</a></div></div><div><img src="/2026/img/hyrox-tag.webp" width="680" height="456" alt="The 3D-printed HYROX Simulation finisher tag" class="w" loading="lazy" decoding="async"></div></div></section><section class="blk"><div class="duo r"><div><h3>Bijlee Founders</h3><p>Play. Connect. Build. Sport first, then introductions between founders, mentors, investors and people who want to help.</p><div class="links"><a class="lk" href="https://bijlee-founders.netlify.app" target="_blank" rel="noopener">Visit Bijlee Founders</a></div></div><div><div class="brow"><p>bijlee-founders.netlify.app</p><div><img src="/2026/img/bj-founders.webp" width="1000" height="625" alt="The Bijlee Founders page" loading="lazy" decoding="async"></div></div></div></div></section><section class="lrn"><p>What it taught me</p><h3>Community building</h3><p>The run gets people there once. What happens after the run is why they come back.</p></section><section class="blk"><ul class="fx" style="--k:3"><li><h4>Partners</h4>Decathlon, Pleo, Club 360, Casa de Padel, Courtiers Club, Playshire Sports Club and afternoons.</li><li><h4>Revenue</h4>Paid events and sponsorships.</li><li><h4>It also built</h4><a href="#racked">Racked</a>, the gym leaderboard. It launched where the crew already trains.</li></ul></section>
+  <section class="blk"><ul class="ns" style="--k:4"><li><b class="num">26</b>events since March 2026</li><li><b class="num">475+</b>people in the crew</li><li><b class="num">700+</b>sign-ups</li><li><b class="num">111</b>came back for more</li></ul></section><section class="blk"><h3>On the ground</h3><ul class="rail gr" tabindex="0" aria-label="On the ground, swipe sideways"><li><div class="screen clip "><video src="/2026/clips/bj-run.mp4" poster="/2026/img/cl-bj-run.webp" width="480" height="854" muted loop playsinline preload="none" role="img" aria-label="Runners from behind on a morning run"></video></div><p>April run</p></li><li><div class="screen clip "><video src="/2026/clips/bj-hyrox.mp4" poster="/2026/img/cl-bj-hyrox.webp" width="480" height="854" muted loop playsinline preload="none" role="img" aria-label="Treadmill, DJ deck, dumbbell carry and burpees at the HYROX Simulation"></video></div><p>HYROX Simulation, September</p></li><li><img src="/2026/img/bj-bubble.webp" width="560" height="812" alt="Someone inside a giant clear bubble on a football turf" loading="lazy" decoding="async"><p>Bubble football, October</p></li><li><img src="/2026/img/bj-behind.webp" width="560" height="730" alt="Two runners from behind, long shadows on the pavement" loading="lazy" decoding="async"><p>Pickle run, August</p></li><li><div class="screen clip "><video src="/2026/clips/jd-rack.mp4" poster="/2026/img/cl-jd-rack.webp" width="480" height="854" muted loop playsinline preload="none" role="img" aria-label="A hand sliding Bijlee club jerseys along a rack"></video></div><p>The club jersey</p></li></ul></section><section class="blk"><h3>Every week needs a poster</h3><ul class="rail po" tabindex="0" aria-label="Event posters, swipe sideways"><li><img src="/2026/img/po-track.webp" width="420" height="560" alt="Poster: Track Run 2.0" loading="lazy" decoding="async"></li><li><img src="/2026/img/po-rave.webp" width="420" height="560" alt="Poster: Run, coffee rave and pickleball" loading="lazy" decoding="async"></li><li><img src="/2026/img/po-cricket.webp" width="420" height="526" alt="Poster: Box cricket" loading="lazy" decoding="async"></li><li><img src="/2026/img/po-baddie.webp" width="420" height="554" alt="Poster: Run and badminton" loading="lazy" decoding="async"></li><li><img src="/2026/img/po-relay.webp" width="420" height="560" alt="Poster: Relay run" loading="lazy" decoding="async"></li><li><img src="/2026/img/po-smash.webp" width="420" height="560" alt="Poster: Run and smash" loading="lazy" decoding="async"></li><li><img src="/2026/img/po-shakeout.webp" width="420" height="560" alt="Poster: Shakeout run" loading="lazy" decoding="async"></li></ul></section><section class="blk"><div class="duo rd"><div><h3>Come run with us</h3><p>An open invite to our runs in Kharadi.</p></div><div><a class="reel" href="https://www.instagram.com/omi.builds/reel/DXq_aFLCAK-/" target="_blank" rel="noopener"><img src="/2026/img/rl-bijlee.webp" width="540" height="960" alt="" loading="lazy" decoding="async"><span class="pl"><svg viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg><span class="vh">Watch on Instagram: an invite to run with Bijlee, </span>0:12</span></a></div></div></section><section class="blk"><div class="duo "><div><h3>HYROX Simulation</h3><p>Pune’s first mini-HYROX, on 13 September 2026 at Club 360, Kharadi. Four runs and eight judged stations on one clock, a live scoreboard, 3D-printed finisher tags and a DJ at the finish.</p><p><b>50 sign-ups and 7 brand partners:</b> Fast&amp;Up, Decathlon, PlayO, FAB, Akshayakalpa, Long Story and The Clean Crate.</p><div class="links"><a class="lk" href="https://bijlee-hyrox-sim.netlify.app" target="_blank" rel="noopener">Event site</a><a class="lk" href="https://www.instagram.com/p/DcsoHhYOrw-/" target="_blank" rel="noopener">Race day</a></div></div><div><img src="/2026/img/hyrox-tag.webp" width="680" height="456" alt="The 3D-printed HYROX Simulation finisher tag" class="w" loading="lazy" decoding="async"></div></div></section><section class="blk"><div class="duo r"><div><h3>Bijlee Founders</h3><p>Play. Connect. Build. Sport first, then introductions between founders, mentors, investors and people who want to help.</p><div class="links"><a class="lk" href="https://bijlee-founders.netlify.app" target="_blank" rel="noopener">Visit Bijlee Founders</a></div></div><div><div class="brow"><p>bijlee-founders.netlify.app</p><div><img src="/2026/img/bj-founders.webp" width="1000" height="625" alt="The Bijlee Founders page" loading="lazy" decoding="async"></div></div></div></div></section><section class="lrn"><p>What it taught me</p><h3>Community building</h3><p>The run gets people there once. What happens after the run is why they come back.</p></section><section class="blk"><ul class="fx" style="--k:3"><li><h4>Partners</h4>Decathlon, Pleo, Club 360, Casa de Padel, Courtiers Club, Playshire Sports Club and afternoons.</li><li><h4>Revenue</h4>Paid events and sponsorships.</li><li><h4>It also built</h4><a href="#racked">Racked</a>, the gym leaderboard. It launched where the crew already trains.</li></ul></section>
   <footer class="end"><button type="button" class="x">Close</button><button type="button" class="nx" data-next="jersey-drip">Jersey Drip</button></footer>
 </dialog>
 <dialog class="sheet" id="p-jersey-drip" data-title="Jersey Drip" aria-labelledby="t-jersey-drip" data-lenis-prevent style="--b:#1F4FC4;--f:#FFFFFF;--h:#FFFFFF;--a:#1F4FC4">
@@ -692,7 +765,7 @@ dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;color:inherit}
     <div class="tx"><h2 id="t-jersey-drip">Jersey Drip</h2><p class="lead">A sports apparel brand I started in college during COVID, and rebuilt after leaving my PM role.</p><div class="cta"><a class="btn" href="https://jerseydrip.shop" target="_blank" rel="noopener">Shop jerseydrip.shop</a></div></div>
     <div class="vis ph3"><div class="phone"><div class="screen"><img src="/2026/img/jd-home.webp" width="427" height="923" alt="The Jersey Drip store" loading="lazy" decoding="async"></div></div><div class="phone"><div class="screen"><img src="/2026/img/jd-list.webp" width="427" height="923" alt="The Jersey Drip catalogue" loading="lazy" decoding="async"></div></div><div class="phone"><div class="screen"><img src="/2026/img/jd-prod.webp" width="427" height="923" alt="A jersey’s page" loading="lazy" decoding="async"></div></div></div>
   </header>
-  <section class="blk"><ul class="ns" style="--k:4"><li><b class="num">₹12L+</b>in sales</li><li><b class="num">1,100+</b>orders</li><li><b class="num">700+</b>customers</li><li><b class="num">~100</b>orders a month, mostly automated</li></ul></section><section class="blk"><div class="duo "><div><h3>A shop for ₹2,000</h3><p>A rack, wooden hangers and a QR catalogue, to test whether people buy jerseys without a store. Try it on in person, buy it online.</p><p>I A/B tested the posters, the message and the layout, from the first glance to the scan.</p></div><div><img src="/2026/img/rack.webp" width="738" height="923" alt="Omkar beside the Jersey Drip rack and its QR catalogue" class="w" loading="lazy" decoding="async"></div></div></section><section class="blk"><h3>Selling it on camera</h3><ul class="rls"><li><a class="reel" href="https://www.instagram.com/omi.builds/reel/DVLkmJ8CEaq/" target="_blank" rel="noopener"><img src="/2026/img/rl-jd.webp" width="540" height="960" alt="" loading="lazy" decoding="async"><span class="pl"><svg viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg><span class="vh">Watch on Instagram: How to sell jerseys, the serious version, </span>0:47</span></a><p>How to sell jerseys, the serious version</p></li><li><a class="reel" href="https://www.instagram.com/omi.builds/reel/DXMBoRBEWzG/" target="_blank" rel="noopener"><img src="/2026/img/rl-shop.webp" width="540" height="960" alt="" loading="lazy" decoding="async"><span class="pl"><svg viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg><span class="vh">Watch on Instagram: No shop, no trial room. It still worked, </span>0:41</span></a><p>No shop, no trial room. It still worked</p></li></ul></section><section class="blk"><ul class="fx" style="--k:3"><li><h4>Supply</h4>Football, cricket, NBA and F1 jerseys. Orders ship within 24 hours, with easy exchanges.</li><li><h4>Distribution</h4>Our own store, plus Swiggy Minis with ordering, payment and tracking inside the app.</li><li><h4>Next</h4>Try-before-you-buy kiosks in gyms, turfs and sports centres, where the buyers already are.</li></ul></section><section class="lrn"><p>What it taught me</p><h3>Selling, distribution and supply chain</h3><p>How a product actually reaches a customer, and what it costs to get it there.</p></section>
+  <section class="blk"><ul class="ns" style="--k:4"><li><b class="num">₹12L+</b>in sales</li><li><b class="num">1,100+</b>orders</li><li><b class="num">700+</b>customers</li><li><b class="num">~100</b>orders a month, mostly automated</li></ul></section><section class="blk"><div class="duo "><div><h3>A shop for ₹2,000</h3><p>A rack, wooden hangers and a QR catalogue, to test whether people buy jerseys without a store. Try it on in person, buy it online.</p><p>I A/B tested the posters, the message and the layout, from the first glance to the scan.</p></div><div><img src="/2026/img/rack.webp" width="738" height="923" alt="Omkar beside the Jersey Drip rack and its QR catalogue" class="w" loading="lazy" decoding="async"></div></div></section><section class="blk"><div class="duo rd"><div><h3>The Bijlee jersey</h3><p>The run club’s own shirt, from the shoot in February.</p></div><div><div class="screen clip one"><video src="/2026/clips/jd-rack.mp4" poster="/2026/img/cl-jd-rack.webp" width="480" height="854" muted loop playsinline preload="none" role="img" aria-label="A hand sliding Bijlee club jerseys along a rack"></video></div></div></div></section><section class="blk"><h3>Selling it on camera</h3><ul class="rls"><li><a class="reel" href="https://www.instagram.com/omi.builds/reel/DVLkmJ8CEaq/" target="_blank" rel="noopener"><img src="/2026/img/rl-jd.webp" width="540" height="960" alt="" loading="lazy" decoding="async"><span class="pl"><svg viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg><span class="vh">Watch on Instagram: How to sell jerseys, the serious version, </span>0:47</span></a><p>How to sell jerseys, the serious version</p></li><li><a class="reel" href="https://www.instagram.com/omi.builds/reel/DXMBoRBEWzG/" target="_blank" rel="noopener"><img src="/2026/img/rl-shop.webp" width="540" height="960" alt="" loading="lazy" decoding="async"><span class="pl"><svg viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg><span class="vh">Watch on Instagram: No shop, no trial room. It still worked, </span>0:41</span></a><p>No shop, no trial room. It still worked</p></li></ul></section><section class="blk"><ul class="fx" style="--k:3"><li><h4>Supply</h4>Football, cricket, NBA and F1 jerseys. Orders ship within 24 hours, with easy exchanges.</li><li><h4>Distribution</h4>Our own store, plus Swiggy Minis with ordering, payment and tracking inside the app.</li><li><h4>Next</h4>Try-before-you-buy kiosks in gyms, turfs and sports centres, where the buyers already are.</li></ul></section><section class="lrn"><p>What it taught me</p><h3>Selling, distribution and supply chain</h3><p>How a product actually reaches a customer, and what it costs to get it there.</p></section>
   <footer class="end"><button type="button" class="x">Close</button><button type="button" class="nx" data-next="ezzbill">EZZ BILL</button></footer>
 </dialog>
 <dialog class="sheet" id="p-ezzbill" data-title="EZZ BILL" aria-labelledby="t-ezzbill" data-lenis-prevent style="--b:#1D7A52;--f:#FFFFFF;--h:#FFFFFF;--a:#1D7A52">
@@ -764,9 +837,29 @@ dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;color:inherit}
   var top=$('.top'),last=0;
   w.addEventListener('scroll',function(){
     var y=w.scrollY; if(Math.abs(y-last)<6) return;
-    top.classList.toggle('away',y>last&&y>120); last=y;
+    var gone=y>last&&y>120;top.classList.toggle('away',gone);root.classList.toggle('up',!gone); last=y;
   },{passive:true});
   top.addEventListener('focusin',function(){top.classList.remove('away')});
+
+  /* ---------- phone: long sections open and shut ---------- */
+  root.classList.add('up');
+  function fold(f,on){
+    f.classList.toggle('op',on); $('.tg',f).setAttribute('aria-expanded',on);
+    if(on&&f.id==='receipt'&&!calm&&w.innerWidth<900){
+      var win=$('.win',f),st=$('.stamp',f),h=win.offsetHeight;
+      if(win.animate&&h){
+        win.style.overflow='hidden';
+        win.animate([{height:'0px'},{height:h+'px'}],{duration:1500,easing:'steps(26,end)'}).onfinish=function(){win.style.overflow=''};
+        st.animate([{opacity:0,transform:'rotate(-14deg) scale(1.8)'},{opacity:1,transform:'rotate(-14deg)'}],{duration:260,delay:1600,fill:'backwards',easing:'ease-in'});
+      }
+    }
+  }
+  $$('.tg').forEach(function(b){b.addEventListener('click',function(){
+    var f=b.closest('.fold'),on=!f.classList.contains('op'); fold(f,on);
+    if(!on&&f.getBoundingClientRect().top<0) f.scrollIntoView({block:'start'});
+  })});
+  /* a link into a shut section opens it first */
+  function reveal(t){var f=t&&t.closest&&t.closest('.fold');if(f&&!f.classList.contains('op')) fold(f,true);return t}
 
   function hold(on){ root.style.overflow=on?'hidden':''; if(lenis){ if(on) lenis.stop(); else lenis.start(); } }
 
@@ -803,7 +896,9 @@ dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;color:inherit}
     var s=byHash();
     if(s){show(s);return}
     hide();
-    if(location.hash==='#health-saathi'){var el=$('#pm');if(el) el.scrollIntoView({block:'center'})}
+    if(location.hash==='#health-saathi'){var el=reveal($('#pm'));if(el) el.scrollIntoView({block:'center'});return}
+    var t=location.hash.length>1&&d.getElementById(location.hash.slice(1));
+    if(t&&t.closest('.fold')){reveal(t);if(w.innerWidth<900) t.scrollIntoView()}
   }
   d.addEventListener('click',function(e){
     var a=e.target.closest('a[href^="#"]');
@@ -815,7 +910,7 @@ dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;color:inherit}
         else{opener=a;history.pushState(null,'',h);pushed=true}
         show(s,a.closest('[data-from]')||a); return;
       }
-      var t=h.length>1&&$(h);
+      var t=h.length>1&&reveal($(h));
       if(lenis&&t){e.preventDefault();lenis.start();lenis.scrollTo(t);history.replaceState(null,'',h);t.tabIndex=-1;t.focus({preventScroll:true})}
     }
     if(e.target.closest('.sheet .x')) leave();
@@ -879,7 +974,7 @@ dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;color:inherit}
   sync();
 
   /* ---------- scroll motion, loaded after the page is usable ---------- */
-  if(calm) return;
+  if(calm||w.innerWidth<900) return;
   function js(src){return new Promise(function(y,n){var s=d.createElement('script');s.src=src;s.onload=y;s.onerror=n;d.head.appendChild(s)})}
   function motion(){
     js('/2026/js/gsap.min.js').then(function(){return js('/2026/js/ScrollTrigger.min.js')}).then(function(){
