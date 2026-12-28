@@ -33,10 +33,9 @@
 | **Hero** | "I build products. Then I sell them.", the short version and all five ventures at equal size |
 | **Ventures** | Innings, Racked, Bijlee, Jersey Drip and EZZ BILL, each with a case study and what it taught me |
 | **Before these** | Specxy and Virtual IPL Auctions |
-| **None of these started alone** | How each venture led to the next |
+| **Work experience** | Bajaj Finserv Health, Viral Fission and EWar Games, with outcomes |
 | **Six years, itemised** | The track record, printed as a receipt |
-| **Where I learned the job** | Bajaj Finserv Health, Viral Fission and EWar Games, with outcomes |
-| **Wins, and near wins** | Competitions, programmes and firsts |
+| **Wins, and near wins** | Four won and four that came close |
 | **Product thinking, on paper** | Rapido × Metro, CARS24 Partners, YouTube Premium Mini, Foam Balls Dispenser and Acropolis |
 | **Then I build them** | GoldLoop, EatSure Always-On BOGO and Protein Fuel |
 | **Built for other people** | Client sites: Punekar Half Marathon, Laptop Bazar and OJ Shredz |
@@ -48,9 +47,9 @@ Case studies open full-screen, each with its own link: [`/#innings`](https://www
 
 | Desktop | Phone |
 |---|---|
-| <img src="docs/screenshots/year-end-2026/desktop-1-hero-ventures.webp" alt="Hero and ventures on desktop" width="100%"/> | <img src="docs/screenshots/year-end-2026/phone-1-hero-ventures.webp" alt="Hero and ventures on a phone" width="100%"/> |
-| <img src="docs/screenshots/year-end-2026/desktop-2-story.webp" alt="Receipt, experience and wins on desktop" width="100%"/> | <img src="docs/screenshots/year-end-2026/phone-2-story.webp" alt="Receipt, experience and wins on a phone" width="100%"/> |
-| <img src="docs/screenshots/year-end-2026/desktop-3-work-contact.webp" alt="Case studies, client work and contact on desktop" width="100%"/> | <img src="docs/screenshots/year-end-2026/phone-3-work-contact.webp" alt="Case studies, client work and contact on a phone" width="100%"/> |
+| <img src="docs/screenshots/year-end-2026/desktop-1-hero-ventures.webp" alt="Hero and ventures on desktop" width="100%"/> | <img src="docs/screenshots/year-end-2026/phone-1-hero-ventures.webp" alt="Hero, ventures and work experience on a phone" width="100%"/> |
+| <img src="docs/screenshots/year-end-2026/desktop-2-story.webp" alt="Work experience, receipt and wins on desktop" width="100%"/> | <img src="docs/screenshots/year-end-2026/phone-2-story.webp" alt="Receipt, wins and prototypes opened on a phone" width="100%"/> |
+| <img src="docs/screenshots/year-end-2026/desktop-3-work-contact.webp" alt="Case studies, client work and contact on desktop" width="100%"/> | <img src="docs/screenshots/year-end-2026/phone-3-work-contact.webp" alt="Work experience, closed sections and contact on a phone" width="100%"/> |
 | <img src="docs/screenshots/year-end-2026/phone-5-reels.webp" alt="Reels inside the Innings, Bijlee and Jersey Drip case studies" width="100%"/> | |
 
 ## 03 · How it's built
@@ -59,9 +58,11 @@ Case studies open full-screen, each with its own link: [`/#innings`](https://www
 |---|---|
 | **One hand-built page** | [`public/index.html`](public/index.html) is the whole site. [`next.config.mjs`](next.config.mjs) rewrites `/` to it, so Vercel serves it as a single fast HTML file. |
 | **Motion** | GSAP ScrollTrigger and Lenis, self-hosted in [`public/2026/js/`](public/2026/js) and loaded after the page is ready. Skipped when the visitor prefers reduced motion. |
+| **On a phone** | One plain background, with colour only behind the product images. Ventures are short rows that open full pages, work experience is open, and every other section stays shut until tapped. Everything is open on desktop, in print and without JavaScript |
+| **Clips** | Short silent loops in [`public/2026/clips/`](public/2026/clips). They load and play only when on screen, and stay still when the visitor prefers reduced motion |
 | **Type** | Sofia Sans, Sofia Sans Extra Condensed and DM Mono, self-hosted |
 | **Assets** | This edition's images and fonts are in [`public/2026/`](public/2026). Earlier ones stay in [`public/assets/`](public/assets) |
-| **Speed** | About 400 KB on first load. Lighthouse mobile 100 across the board, measured locally on 26 December 2026 |
+| **Speed** | About 460 KB on first load. Lighthouse mobile 100 for performance, accessibility, best practices and SEO, measured locally on 27 December 2026 |
 | **The 2025 site** | Still in the repo as a Next.js route, [`app/v0-classic/`](app/v0-classic) |
 
 ## 04 · Design history
